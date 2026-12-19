@@ -44,6 +44,12 @@ Ces nombres sont des instantanés indicatifs, ils évolueront. Aucune ligne rée
 - Les changements SQL historiques faits manuellement ne sont donc pas retraçables depuis le journal de migrations.
 - Le fichier baseline capture le schéma présent au moment de l'audit ; il ne reconstitue pas l'historique passé.
 
+## Formats de match
+- État observé avant cette évolution : les lignes existantes utilisent `5v5` et `7v7`.
+- Formats prévus par la migration versionnée : `5v5`, `6v6`, `7v7`, `8v8`.
+- La capacité totale suggérée par le back-office est respectivement de 10, 12, 14 et 16 joueurs ; elle reste éditable.
+- La migration `20261219180000_add_match_formats_6v6_8v8.sql` est versionnée dans GitHub et reste à appliquer après l'enregistrement de la baseline historique.
+
 ## RLS et points à suivre
 - Les politiques RLS observées sont reproduites dans la baseline.
 - `profiles_update_own` autorise actuellement un utilisateur à modifier sa ligne complète, y compris les champs de rôle et `is_active`. C'est un sujet de sécurité identifié, volontairement non corrigé pendant cette phase de documentation.
