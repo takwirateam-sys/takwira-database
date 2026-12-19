@@ -22,7 +22,9 @@ Les définitions exactes des fonctions observées sont incluses dans `supabase/m
 ## Buts et validation QR
 - `add_match_goal(p_match_id uuid, p_player_id uuid, p_side text, p_minute integer)`: ajoute un but si l'organisateur possède le match, que le match est en cours et que le joueur a une réservation confirmée ; met à jour le score et les statistiques.
 - `delete_match_goal(p_goal_id uuid)`: supprime un but pendant un match en cours si l'organisateur possède le match ; ajuste le score et les statistiques.
-- `validate_match_player_qr(p_match_id uuid, p_player_id uuid)`: vérifie qu'un joueur a une réservation confirmée sur le match de l'organisateur connecté et retourne la validité et le nom.
+- `validate_match_player_qr(p_match_id uuid, p_player_id uuid)`: vérifie la réservation confirmée d'un joueur pour le match de l'organisateur connecté et enregistre sa présence avec la méthode `qr`.
+- `set_match_player_attendance(p_match_id uuid, p_player_id uuid, p_attendance_status text)`: permet à l'organisateur du match de déclarer manuellement un joueur confirmé présent ou absent avant le démarrage.
+- `start_match(p_match_id uuid)`: refuse désormais de démarrer tant qu'au moins une réservation confirmée n'a pas été explicitement marquée présente ou absente.
 
 ## Fonctions de trigger
 - `handle_new_auth_user()`: crée un profil lors de la création d'un utilisateur Auth.
