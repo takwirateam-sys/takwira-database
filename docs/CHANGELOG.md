@@ -26,6 +26,7 @@ Ce journal démarre à la reprise de traçabilité du 19 décembre 2026. Les mod
 - L'organisateur peut aussi déclarer manuellement un joueur présent ou absent.
 - Un joueur non vérifié reste en attente de décision ; il n'est jamais déclaré absent automatiquement.
 - La RPC `start_match` refuse le démarrage tant qu'une réservation confirmée n'a pas un statut de présence explicite.
+- À la fin du match, seuls les joueurs marqués présents incrémentent désormais `matches_played` ; les matchs déjà commencés avant le déploiement conservent le comportement précédent.
 - Migration préparée dans GitHub ; non appliquée au projet Supabase à ce stade.
 - Tests fonctionnels et SQL à effectuer après application.
 
