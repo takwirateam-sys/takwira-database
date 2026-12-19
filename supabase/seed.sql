@@ -1,0 +1,4 @@
+-- TAKWIRA seed file.
+-- Intentionally empty: never place production users, profiles, reservations,
+-- phone numbers, emails, or private venue data here.
+-- Add only synthetic development fixtures with explicit test identities.
