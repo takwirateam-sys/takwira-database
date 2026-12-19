@@ -12,6 +12,13 @@ Ce journal démarre à la reprise de traçabilité du 19 décembre 2026. Les mod
 - Aucun changement n'a été appliqué au projet Supabase pendant cette opération.
 - Aucune donnée personnelle de production ni secret n'a été ajouté au dépôt.
 
+## 2026-12-19 — Préparation des formats de match 5v5 à 8v8
+- Migration ajoutée : `supabase/migrations/20261219180000_add_match_formats_6v6_8v8.sql`.
+- Ajout de la contrainte `matches_format_allowed` autorisant `5v5`, `6v6`, `7v7` et `8v8`.
+- Migration préparée dans GitHub ; non appliquée au projet Supabase à cette étape.
+- Capacité standard préremplie dans le back-office : 10, 12, 14 ou 16 joueurs selon le format, et reste modifiable.
+- Applications mobile et back-office mises à jour pour les nouveaux formats.
+
 ## Convention pour les prochaines entrées
 Pour chaque migration, ajouter ici :
 - date ;
