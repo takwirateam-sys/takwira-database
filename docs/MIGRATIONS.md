@@ -45,6 +45,20 @@ Puis :
 - committer le SQL dans Git ;
 - ne jamais éditer une migration déjà appliquée.
 
+## Migration préparée — formats de match
+Le fichier `supabase/migrations/20261219180000_add_match_formats_6v6_8v8.sql` ajoute les formats `6v6` et `8v8` aux formats existants `5v5` et `7v7`.
+
+**Important :** l'historique de migrations du projet était absent lors de l'audit. Avant de pousser cette migration, il faut d'abord enregistrer la baseline existante comme déjà appliquée, après sauvegarde et vérification de son contenu :
+
+```bash
+supabase migration repair --status applied 20261219170000
+supabase migration list
+supabase db push
+supabase migration list
+```
+
+Ne pas exécuter le SQL de la baseline sur la base de production. La migration des formats est versionnée dans GitHub mais n'est pas encore appliquée au projet Supabase.
+
 ## Ce qui ne doit pas être fait
 
 - Ne pas faire des changements SQL manuels non tracés dans le Dashboard.
