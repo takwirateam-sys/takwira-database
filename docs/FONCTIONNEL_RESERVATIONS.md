@@ -105,6 +105,8 @@ Règles :
 4. Le statut peut être corrigé manuellement avant le démarrage.
 5. Le démarrage du match est refusé tant que toutes les réservations confirmées n'ont pas un statut explicite.
 6. La validation de présence est verrouillée dès que le match a démarré.
+7. À la fin du match, seuls les joueurs marqués présents incrémentent leur compteur `matches_played`. Pour un match déjà commencé avant le déploiement de cette évolution, le comportement précédent est conservé.
+8. Les réservations en liste d'attente ne font pas partie du contrôle de présence.
 7. Les réservations en liste d'attente ne font pas partie du contrôle de présence.
 
 Cette première version constitue une trace de présence pour préparer le futur système de fiabilité. Elle ne modifie pas encore le calcul du score de fiabilité.
