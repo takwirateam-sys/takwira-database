@@ -87,7 +87,29 @@ La RPC `validate_match_player_qr(p_match_id, p_player_id)` vérifie :
 
 Un joueur `waitlisted` ou `cancelled` ne satisfait pas cette vérification.
 
-## 9. Formats
+## 9. Confirmation des présences par l'organisateur
+
+Chaque réservation confirmée possède un état de présence :
+- `NULL` : à vérifier ; le joueur n'a pas encore été scanné ou décidé manuellement.
+- `present` : présent.
+- `absent` : absent.
+
+La méthode de validation est enregistrée séparément :
+- `qr` : le QR code du joueur a été scanné et validé.
+- `manual` : l'organisateur a confirmé manuellement la présence ou l'absence.
+
+Règles :
+1. Un scan QR valide marque automatiquement le joueur présent.
+2. L'organisateur peut marquer manuellement un joueur présent (par exemple s'il a oublié son téléphone) ou absent.
+3. Un joueur non scanné n'est jamais considéré absent automatiquement.
+4. Le statut peut être corrigé manuellement avant le démarrage.
+5. Le démarrage du match est refusé tant que toutes les réservations confirmées n'ont pas un statut explicite.
+6. La validation de présence est verrouillée dès que le match a démarré.
+7. Les réservations en liste d'attente ne font pas partie du contrôle de présence.
+
+Cette première version constitue une trace de présence pour préparer le futur système de fiabilité. Elle ne modifie pas encore le calcul du score de fiabilité.
+
+## 10. Formats
 
 | Format | Capacité standard suggérée |
 |---|---:|
