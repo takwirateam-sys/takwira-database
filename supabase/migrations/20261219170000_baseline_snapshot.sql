@@ -144,6 +144,33 @@ CREATE TABLE public.admins (
 );
 ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
 
+-- Explicit table privileges observed on the live project.
+-- RLS policies are evaluated in addition to these SQL privileges.
+REVOKE ALL PRIVILEGES ON TABLE public.admins, public.match_goals, public.matches,
+  public.pitches, public.profiles, public.reservations, public.venues
+FROM PUBLIC, anon, authenticated, service_role;
+
+GRANT REFERENCES, TRIGGER, TRUNCATE ON TABLE public.admins TO anon, service_role;
+GRANT REFERENCES, SELECT, TRIGGER, TRUNCATE ON TABLE public.admins TO authenticated;
+
+GRANT SELECT ON TABLE public.match_goals TO authenticated;
+GRANT REFERENCES, TRIGGER, TRUNCATE ON TABLE public.match_goals TO service_role;
+
+GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public.matches TO authenticated;
+GRANT DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE public.matches TO service_role;
+
+GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public.pitches TO authenticated;
+GRANT DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE public.pitches TO service_role;
+
+GRANT INSERT, SELECT, UPDATE ON TABLE public.profiles TO authenticated;
+GRANT DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE public.profiles TO service_role;
+
+GRANT SELECT ON TABLE public.reservations TO authenticated;
+GRANT DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE public.reservations TO service_role;
+
+GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public.venues TO authenticated;
+GRANT DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE ON TABLE public.venues TO service_role;
+
 -- Functions (exact definitions extracted from pg_catalog)
 CREATE OR REPLACE FUNCTION public.add_match_goal(p_match_id uuid, p_player_id uuid, p_side text, p_minute integer)
  RETURNS uuid
