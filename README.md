@@ -26,6 +26,7 @@ supabase/
   config.toml
   migrations/
     20261219170000_baseline_snapshot.sql
+    20261219180000_add_match_formats_6v6_8v8.sql
   seed.sql
 src/
   database.types.ts
@@ -48,6 +49,10 @@ Le fichier `20261219170000_baseline_snapshot.sql` est une photographie reconstru
 3. Appliquer la migration à Supabase via le workflow contrôlé.
 4. Committer le fichier SQL et noter le résultat.
 5. Ne jamais modifier rétroactivement une migration déjà appliquée ; créer une nouvelle migration corrective.
+
+## Formats de match
+
+Les formats football supportés par l'application sont `5v5`, `6v6`, `7v7` et `8v8`. La migration correspondante est versionnée, mais reste à déployer sur Supabase après l'enregistrement de la baseline historique.
 
 ## Données et secrets
 
