@@ -17,7 +17,7 @@ Les définitions exactes des fonctions observées sont incluses dans `supabase/m
 - `start_match(p_match_id uuid)`: démarre un match publié appartenant à l'organisateur connecté.
 - `pause_match(p_match_id uuid)`: met en pause le chronomètre et cumule le temps écoulé.
 - `resume_match(p_match_id uuid)`: reprend le chronomètre.
-- `finish_match(p_match_id uuid)`: termine le match, calcule le temps restant et incrémente les matchs joués des joueurs confirmés.
+- `finish_match(p_match_id uuid)`: termine le match, calcule le temps restant et incrémente `matches_played` uniquement pour les joueurs marqués présents (les matchs déjà commencés avant la migration conservent l'ancien comportement).
 
 ## Buts et validation QR
 - `add_match_goal(p_match_id uuid, p_player_id uuid, p_side text, p_minute integer)`: ajoute un but si l'organisateur possède le match, que le match est en cours et que le joueur a une réservation confirmée ; met à jour le score et les statistiques.
