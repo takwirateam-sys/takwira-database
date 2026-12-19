@@ -80,7 +80,7 @@ Conséquence : une réservation `waitlisted` n'apparaît pas dans la liste « Me
 
 ## 8. Contrôle QR / présence
 
-La RPC `validate_match_player_qr(p_match_id, p_player_id)` vérifie :
+La RPC `validate_match_player_qr(p_match_id, p_player_id)` vérifie et enregistre la présence par QR :
 
 - que l'utilisateur connecté est le responsable affecté au match ;
 - que le joueur possède une réservation `confirmed` pour ce match.
@@ -122,7 +122,7 @@ Cette première version constitue une trace de présence pour préparer le futur
 
 Le format et la capacité sont deux champs distincts dans `matches`. Le back-office préremplit la capacité standard, mais permet de la modifier. Le mobile lit `format` et `capacity` depuis le match et calcule les compteurs à partir des données : aucun changement d'écran spécifique au 8v8 n'est requis tant que ces champs sont correctement renseignés.
 
-## 10. Écarts observés à arbitrer
+## 11. Écarts observés à arbitrer
 
 Ces points sont des constats, pas des corrections déjà déployées.
 
@@ -133,7 +133,7 @@ Ces points sont des constats, pas des corrections déjà déployées.
 5. **Actualisation après promotion** : l'utilisateur promu n'est pas nécessairement informé immédiatement sur son appareil. Une actualisation ou une notification est à prévoir si l'expérience doit être immédiate.
 6. **Capacité personnalisée** : le format peut être 8v8 alors que la capacité est modifiée manuellement. Il faut décider si cette liberté est souhaitée ou si la capacité doit toujours être strictement égale à deux fois le nombre de joueurs par équipe.
 
-## 11. Scénarios de test indispensables
+## 12. Scénarios de test indispensables
 
 - 5v5 : 10 confirmés, puis 11e en attente si la liste est activée.
 - 6v6 : 12 confirmés, puis 13e en attente.
@@ -149,7 +149,7 @@ Ces points sont des constats, pas des corrections déjà déployées.
 - Le joueur promu doit retrouver un statut confirmé et accéder au billet après actualisation.
 - Un match configuré en paiement `online` est actuellement refusé par la RPC : confirmer que ce comportement est voulu jusqu'à l'intégration du paiement.
 
-## 12. Fonctions SQL impliquées
+## 13. Fonctions SQL impliquées
 
 - `create_match_reservation(p_match_id)`
 - `cancel_match_reservation(p_reservation_id)`
@@ -157,7 +157,7 @@ Ces points sont des constats, pas des corrections déjà déployées.
 - `get_match_participants(p_match_id)`
 - `validate_match_player_qr(p_match_id, p_player_id)`
 
-## 13. Règle de traçabilité
+## 14. Règle de traçabilité
 
 Toute évolution future du système de réservation doit être accompagnée de :
 1. une règle métier décrite ici ;
