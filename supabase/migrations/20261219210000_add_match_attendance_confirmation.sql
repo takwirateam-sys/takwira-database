@@ -171,3 +171,78 @@ REVOKE ALL ON FUNCTION public.validate_match_player_qr(uuid, uuid) FROM PUBLIC, 
 GRANT EXECUTE ON FUNCTION public.validate_match_player_qr(uuid, uuid) TO authenticated;
 REVOKE ALL ON FUNCTION public.start_match(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.start_match(uuid) TO authenticated;
+
+
+-- Count only players explicitly marked present for newly tracked matches.
+-- NULL remains treated as present for matches that were already in progress
+-- when this migration is deployed, preserving their previous behavior.
+CREATE OR REPLACE FUNCTION public.finish_match(p_match_id uuid)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_match RECORD;
+  v_now timestamptz := pg_catalog.now();
+BEGIN
+  SELECT
+    started_at,
+    finished_at,
+    paused_at,
+    resumed_at,
+    elapsed_seconds,
+    status
+  INTO v_match
+  FROM public.matches
+  WHERE id = p_match_id
+  FOR UPDATE;
+
+  IF NOT FOUND OR NOT public.organizer_owns_match(p_match_id) THEN
+    RAISE EXCEPTION 'Match introuvable ou accès non autorisé';
+  END IF;
+
+  IF v_match.started_at IS NULL
+     OR v_match.finished_at IS NOT NULL
+     OR v_match.status <> 'published' THEN
+    RAISE EXCEPTION 'Ce match ne peut pas être terminé';
+  END IF;
+
+  UPDATE public.matches
+  SET
+    elapsed_seconds = elapsed_seconds +
+      CASE
+        WHEN paused_at IS NULL THEN
+          GREATEST(
+            0,
+            FLOOR(
+              EXTRACT(
+                EPOCH FROM (
+                  v_now - COALESCE(resumed_at, started_at)
+                )
+              )
+            )::integer
+          )
+        ELSE 0
+      END,
+    finished_at = v_now,
+    paused_at = NULL,
+    resumed_at = NULL,
+    status = 'completed'
+  WHERE id = p_match_id;
+
+  UPDATE public.profiles AS p
+  SET matches_played = p.matches_played + 1
+  WHERE EXISTS (
+    SELECT 1
+    FROM public.reservations AS r
+    WHERE r.match_id = p_match_id
+      AND r.player_id = p.id
+      AND r.status = 'confirmed'
+      AND COALESCE(r.attendance_status, 'present') = 'present'
+  );
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.finish_match(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.finish_match(uuid) TO authenticated;
