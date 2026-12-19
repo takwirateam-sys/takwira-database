@@ -19,6 +19,16 @@ Ce journal démarre à la reprise de traçabilité du 19 décembre 2026. Les mod
 - Capacité standard préremplie dans le back-office : 10, 12, 14 ou 16 joueurs selon le format, et reste modifiable.
 - Applications mobile et back-office mises à jour pour les nouveaux formats.
 
+## 2026-12-19 — Confirmation des présences par l'organisateur
+- Migration ajoutée : `supabase/migrations/20261219210000_add_match_attendance_confirmation.sql`.
+- Ajout des champs de présence sur les réservations : statut, méthode, date et organisateur ayant effectué la validation.
+- Un scan QR valide enregistre automatiquement le joueur comme présent.
+- L'organisateur peut aussi déclarer manuellement un joueur présent ou absent.
+- Un joueur non vérifié reste en attente de décision ; il n'est jamais déclaré absent automatiquement.
+- La RPC `start_match` refuse le démarrage tant qu'une réservation confirmée n'a pas un statut de présence explicite.
+- Migration préparée dans GitHub ; non appliquée au projet Supabase à ce stade.
+- Tests fonctionnels et SQL à effectuer après application.
+
 ## Convention pour les prochaines entrées
 Pour chaque migration, ajouter ici :
 - date ;
