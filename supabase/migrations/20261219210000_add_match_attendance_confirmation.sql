@@ -39,7 +39,7 @@ BEGIN
     RAISE EXCEPTION 'Authentication required' USING ERRCODE = '28000';
   END IF;
 
-  IF p_attendance_status NOT IN ('present', 'absent') THEN
+  IF p_attendance_status IS NULL OR p_attendance_status NOT IN ('present', 'absent') THEN
     RAISE EXCEPTION 'Invalid attendance status';
   END IF;
 
