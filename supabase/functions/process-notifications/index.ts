@@ -16,7 +16,8 @@ if (!url || !serviceKey) throw new Error("Missing Supabase environment variables
 const db = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
 const SEND = "https://exp.host/--/api/v2/push/send";
 const RECEIPTS = "https://exp.host/--/api/v2/push/getReceipts";
-const BACKOFF = [60, 300, 900, 3600, 21600];
+const BACKOFF = [60, 300, 900, 3600];
+const MAX_SEND_ATTEMPTS = 5;
 
 const responseJson = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
@@ -47,7 +48,7 @@ async function finish(job: OutboxJob, extra: Record<string, unknown> = {}) {
 }
 
 async function retryOrFail(job: OutboxJob, reason: string) {
-  if (job.attempts >= BACKOFF.length) {
+  if (job.attempts >= MAX_SEND_ATTEMPTS) {
     await update(job.id, {
       status: "failed",
       processed_at: new Date().toISOString(),
