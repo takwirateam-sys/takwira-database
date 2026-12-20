@@ -2,7 +2,7 @@
 
 > État vérifié le 20 décembre 2026 sur le projet Supabase TAKWIRA (`yamfnmlgykmbrqwqatjw`) et comparé aux migrations du dépôt.
 >
-> Cette page décrit les tâches présentes dans `cron.job` au moment de la vérification. Les horaires cron sont interprétés dans le fuseau configuré pour pg_cron sur le projet ; vérifier ce fuseau dans Supabase avant de convertir les heures en heure locale.
+> Cette page décrit les tâches présentes dans `cron.job` au moment de la vérification. Le fuseau pg_cron du projet a été vérifié : `GMT` (UTC). Le nettoyage programmé à 03:30 UTC correspond à 04:30 en France métropolitaine en hiver et 05:30 en été.
 
 ## Vue d'ensemble
 
