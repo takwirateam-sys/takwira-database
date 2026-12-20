@@ -11,6 +11,7 @@ Les définitions exactes des fonctions observées sont incluses dans `supabase/m
 - `get_match_organizers(p_match_ids uuid[])`: retourne le nom de l'organisateur pour les matchs publiés ou terminés.
 - `get_match_participants(p_match_id uuid)`: retourne les profils des joueurs ayant une réservation confirmée sur un match publié.
 - `get_my_played_matches_count()`: compte les matchs terminés auxquels l'utilisateur connecté a participé avec une réservation confirmée.
+- `get_my_player_reliability()`: retourne les présences, absences et matchs évalués de l'utilisateur connecté, ainsi que son pourcentage de fiabilité. Seuls les matchs terminés, avec réservation confirmée et statut explicite `present` ou `absent`, sont comptés. Le pourcentage reste `NULL` avant trois matchs évalués. Fonction `SECURITY INVOKER`, exécutable uniquement par `authenticated`, sans paramètre d'identifiant joueur.
 - `organizer_owns_match(p_match_id uuid)`: vérifie si l'utilisateur connecté est l'organisateur du match.
 
 ## Gestion du match en direct
