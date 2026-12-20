@@ -110,6 +110,12 @@ limit 50;
 
 Un statut `succeeded` de pg_cron signifie que la commande SQL du job s'est exécutée. Pour le job push, il faut également contrôler le code HTTP de `net._http_response` et les logs de l'Edge Function. Un ticket Expo confirme l'acceptation du message par Expo, pas nécessairement son affichage sur le téléphone.
 
+### État observé lors de l'audit du 20/12/2026
+
+- `takwira-match-reminders` : exécutions récentes en statut `succeeded`.
+- `takwira-process-push-outbox` : exécutions récentes en statut `succeeded`; les appels HTTP enregistrés vers l'Edge Function répondaient `200`.
+- `takwira-notification-outbox-retention` : aucune ligne d'exécution n'était encore présente dans `cron.job_run_details` au moment de l'audit. Le job était bien enregistré et actif, mais son premier passage quotidien n'était donc pas encore confirmé.
+
 ## Migrations associées
 
 - `20261220122648_complete_internal_notification_events.sql` — événements internes et cron de rappel initial.
