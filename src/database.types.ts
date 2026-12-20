@@ -435,6 +435,15 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      get_my_player_reliability: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          present_count: number
+          absent_count: number
+          evaluated_matches: number
+          reliability_score: number | null
+        }[]
+      }
       organizer_owns_match: { Args: { p_match_id: string }; Returns: boolean }
       pause_match: { Args: { p_match_id: string }; Returns: undefined }
       resume_match: { Args: { p_match_id: string }; Returns: undefined }
