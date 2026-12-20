@@ -32,9 +32,14 @@ src/
   database.types.ts
 docs/
   CURRENT_STATE.md
+  CRON_JOBS.md
   MIGRATIONS.md
   DATA_AND_SECRETS.md
 ```
+
+## Tâches planifiées
+
+Les tâches PostgreSQL `pg_cron` (rappels de matchs, traitement de la file push et nettoyage de rétention) sont décrites dans [`docs/CRON_JOBS.md`](docs/CRON_JOBS.md).
 
 ## Important : baseline historique
 
