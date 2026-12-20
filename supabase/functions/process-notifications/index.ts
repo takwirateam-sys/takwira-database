@@ -2,7 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 type OutboxJob = {
   id: string;
-  payload: { expo_push_token?: string; title?: string; body?: string; data?: Record<string, unknown> };
+  payload: { user_id?: string; expo_push_token?: string; title?: string; body?: string; data?: Record<string, unknown> };
   attempts: number;
   receipt_attempts: number;
   expo_ticket_id: string | null;
@@ -142,6 +142,20 @@ async function checkReceipt(job: OutboxJob) {
 }
 
 async function sendPush(job: OutboxJob) {
+  const userId = job.payload?.user_id;
+  if (userId) {
+    const { data: preference, error } = await db
+      .from("notification_preferences")
+      .select("push_enabled")
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (error) throw error;
+    if (preference?.push_enabled === false) {
+      await finish(job, { last_error: "Skipped: push notifications disabled by user" });
+      return "skipped";
+    }
+  }
+
   const token = job.payload?.expo_push_token;
   if (!token) {
     await finish(job, { last_error: "No Expo push token in outbox payload" });
